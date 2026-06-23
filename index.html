@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boleto Interestelar: Nuestros Abriles ✨</title>
+    <!-- Fuentes Retro desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- UNIVERSO REPARADO (AZUL Y MORADO) --- */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            /* SE REPARA EL SCROLL PARA PODER BAJAR */
+            overflow-x: hidden;
+            overflow-y: auto; 
+        }
+
+        body {
+            /* Regresamos al degradado intenso: azul profundo a morado neón */
+            background: linear-gradient(180deg, #02000a 0%, #090222 40%, #1d033a 75%, #3f045c 100%);
+            color: #e0d5ff;
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Permite que el contenido fluya hacia abajo */
+            padding: 40px 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* --- EFECTO REJILLA ESPACIAL 3D (GRID ANIMADO) --- */
+        body::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45%;
+            background-image: 
+                linear-gradient(rgba(188, 52, 250, 0.25) 1.5px, transparent 1px),
+                linear-gradient(90deg, rgba(188, 52, 250, 0.25) 1.5px, transparent 1px);
+            background-size: 35px 35px;
+            background-position: center bottom;
+            transform: perspective(200px) rotateX(60deg);
+            transform-origin: center bottom;
+            animation: viajeEspacial 5s linear infinite;
+            z-index: 1;
+            mask-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 100%);
+        }
+
+        @keyframes viajeEspacial {
+            0% { background-position: center 0; }
+            100% { background-position: center 35px; }
+        }
+
+        /* --- DETALLES TEXTUALES EN LAS ESQUINAS --- */
+        .corner-detail {
+            position: absolute;
+            font-family: 'VT323', monospace;
+            font-size: 0.8rem;
+            color: rgba(0, 255, 255, 0.4);
+            z-index: 3;
+            text-transform: uppercase;
+        }
+
+        .corner-top-left { top: 15px; left: 15px; text-align: left; }
+        .corner-top-right { top: 15px; right: 15px; text-align: right; }
+
+        /* Contenedor Principal */
+        .contenedor {
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            margin-top: 20px;
+        }
+
+        /* --- BOLETO CYBER-NEÓN ROSA --- */
+        .ticket {
+            background: rgba(5, 1, 15, 0.95);
+            border: 3px solid #ff007f;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.6), inset 0 0 15px rgba(255, 0, 127, 0.3);
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        /* Orillas perforadas del boleto */
+        .ticket::before, .ticket::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            background: #090222; /* Se mezcla con el fondo oscuro */
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        .ticket::before { left: -14px; border-right: 3px solid #ff007f; }
+        .ticket::after { right: -14px; border-left: 3px solid #ff007f; }
+
+        .ticket-header {
+            font-family: 'VT323', monospace;
+            font-size: 2.6rem;
+            color: #00ffff;
+            text-shadow: 0 0 12px rgba(0, 255, 255, 0.8);
+            margin-bottom: 3px;
+            letter-spacing: 4px;
+        }
+
+        .ticket-subheader {
+            font-size: 0.85rem;
+            color: #ff007f;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+
+        /* Tabla de Datos del Viaje */
+        .datos-vuelo {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .datos-vuelo td {
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(255, 0, 127, 0.2);
+        }
+
+        .etiqueta {
+            color: #a594cc;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            width: 42%;
+        }
+
+        .valor {
+            color: #ffffff;
+            font-weight: bold;
+            text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .resaltado {
+            color: #00ffff;
+            text-shadow: 0 0 6px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Código de barras */
+        .codigo-barras {
+            margin-top: 20px;
+            background-color: #ffffff;
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            letter-spacing: 5px;
+            color: #000000;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border-left: 18px solid #000;
+            border-right: 12px solid #000;
+        }
+
+        /* --- BLOC DE TRANSMISIÓN (NOTAS DE TEXTO) --- */
+        .transmision {
+            background: rgba(5, 1, 15, 0.9);
+            border: 2px solid #00ffff;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-size: 1rem;
+            text-align: left;
+        }
+
+        .titulo-nota {
+            font-family: 'VT323', monospace;
+            font-size: 1.6rem;
+            color: #00ffff;
+            margin-top: 0;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+        }
+        
+        .titulo-nota span { animation: parpadeo 1.5s ease infinite; }
+        @keyframes parpadeo { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* --- BOTÓN INTERACTIVO SPOTIFY --- */
+        .boton-spotify {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: transparent;
+            color: #ff007f;
+            border: 3px solid #ff007f;
+            padding: 15px 25px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.05rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        .boton-spotify:hover {
+            background: #ff007f;
+            color: #ffffff;
+            box-shadow: 0 0 35px #ff007f;
+            transform: scale(1.03);
+        }
+
+        .icono-musica {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DETALLES VISUALES EN LAS ESQUINAS SUPERIORES -->
+    <div class="corner-detail corner-top-left">PINGUINITI URSA // C-02</div>
+    <div class="corner-detail corner-top-right">APRILIS GEMINI // S-23</div>
+
+    <div class="contenedor">
+
+        <!-- EL BOLETO INTERESTELAR -->
+        <div class="ticket">
+            <div class="ticket-header">TICKET ESPACIAL</div>
+            <div class="ticket-subheader">✦ Pinguinita Airlines ✦</div>
+            
+            <table class="datos-vuelo">
+                <tr>
+                    <td class="etiqueta">🐧 Pasajera:</td>
+                    <td class="valor">Pinguinita ✨</td>
+                </tr>
+                <tr>
+                    <td class="etiqueta">🌍 Origen:</td>
+                    <td class="valor">Tierra (Donde inició todo)</td>
+                </tr>
+                <tr>
+                    <td class="etiqueta">🌌 Destino:</td>
+                    <td class="valor resaltado">El infinito y más allá 🚀</td>
+                </tr>
+                <tr>
+                    <td class="etiqueta">📅 F. Salida:</td>
+                    <td class="valor">23 de Abril</td>
+                </tr>
+                <tr>
+                    <td class="etiqueta">🛸 F. Arribo:</td>
+                    <td class="valor">23 de Junio</td>
+                </tr>
+                <tr>
+                    <td class="etiqueta">🎟️ Asiento:</td>
+                    <td class="valor resaltado">02 (Meses perfectos)</td>
+                </tr>
+                <tr>
+                    <td class="etiqueta">🛡️ Clase:</td>
+                    <td class="valor">Amor del Bueno / Premium</td>
+                </tr>
+            </table>
+
+            <div class="codigo-barras">P+B-2304</div>
+        </div>
+
+        <!-- TRANSMISIÓN DE TEXTO -->
+        <div class="transmision">
+            <div class="titulo-nota">📡 [TRANSMISIÓN ENTRANTE] <span>●</span></div>
+            Pasajera frecuente por el resto de mis abriles: Este viaje interestelar comenzó un 23 de abril y, dos meses después, sigo orbitando felizmente en la gravedad de tu sonrisa. Gracias por ser mi universo entero. Te amo. ¡Feliz aniversario de 2 meses! 💜 ✨
+        </div>
+
+        <!-- BOTÓN DE LA BANDA SONORA -->
+        <a href="https://open.spotify.com/intl-es/track/0gdmLxrLkdVdAPi3F1RbQt?si=f1ea44000f974453" target="_blank" class="boton-spotify">
+            <span class="icono-musica">🎵</span> Escuchar Nuestros Abriles
+        </a>
+
+    </div>
+
+</body>
+</html>
